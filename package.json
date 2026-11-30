@@ -1,6 +1,6 @@
 {
     "name": "@reachfive/identity-ui",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "description": "ReachFive Identity Web UI SDK",
     "author": "ReachFive",
     "repository": {
@@ -54,7 +54,7 @@
         "colorizr": "^4.0.1",
         "country-flag-icons": "^1.6.15",
         "date-fns": "^4.1.0",
-        "i18next": "^25.6.0",
+        "i18next": "^27.2.6",
         "input-otp": "^1.5.0",
         "libphonenumber-js": "^1.12.9",
         "lucide-react": "^0.475.0",
@@ -64,7 +64,7 @@
         "react-dom": "^18.3.0",
         "react-error-boundary": "^6.1.6",
         "react-hook-form": "^7.71.1",
-        "react-i18next": "^16.2.1",
+        "react-i18next": "^18.0.3",
         "react-transition-group": "4.4.5",
         "zod": "^4.3.6"
     },
@@ -87,6 +87,7 @@
         "@rollup/plugin-terser": "^1.0.0",
         "@rollup/plugin-url": "^8.0.2",
         "@svgr/rollup": "^8.1.0",
+        "@tailwindcss/container-queries": "^0.1.1",
         "@tailwindcss/postcss": "^4.0.3",
         "@testing-library/jest-dom": "^6.2.0",
         "@testing-library/react": "^16.0.0",
