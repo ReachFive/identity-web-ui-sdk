@@ -9,7 +9,7 @@ exports[`Snapshots the choice screen 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div>
@@ -36,12 +36,12 @@ exports[`Snapshots the choice screen 1`] = `
             </div>
             <div
               aria-labelledby="id-1"
-              class="group/item-group flex w-full flex-col has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2 gap-2"
+              class="group/item-group flex w-full flex-col has-[[data-size=sm]]:gap-2.5 has-[[data-size=xs]]:gap-2 gap-2"
               data-slot="item-group"
               role="list"
             >
               <div
-                class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
+                class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
                 data-size="default"
                 data-slot="widget-mfa-credential"
                 data-variant="outline"
@@ -166,12 +166,12 @@ exports[`Snapshots the choice screen 1`] = `
             </div>
             <div
               aria-labelledby="id-2"
-              class="group/item-group flex w-full flex-col has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2 gap-2"
+              class="group/item-group flex w-full flex-col has-[[data-size=sm]]:gap-2.5 has-[[data-size=xs]]:gap-2 gap-2"
               data-slot="item-group"
               role="list"
             >
               <div
-                class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border gap-3 rounded px-3.5 py-3 relative items-center has-[button:hover]:bg-button-subtle-bg has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring/50"
+                class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border gap-3 rounded px-3.5 py-3 relative items-center has-[button:hover]:bg-button-subtle-bg has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring/50"
                 data-size="default"
                 data-slot="widget-mfa-add-factor"
                 data-variant="outline"
@@ -278,7 +278,7 @@ exports[`Snapshots the choice screen 1`] = `
                 </div>
               </div>
               <div
-                class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border gap-3 rounded px-3.5 py-3 relative items-center has-[button:hover]:bg-button-subtle-bg has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring/50"
+                class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border gap-3 rounded px-3.5 py-3 relative items-center has-[button:hover]:bg-button-subtle-bg has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring/50"
                 data-size="default"
                 data-slot="widget-mfa-add-factor"
                 data-variant="outline"
@@ -380,7 +380,7 @@ exports[`Snapshots the code screen 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div
@@ -448,7 +448,7 @@ exports[`Snapshots the code screen 1`] = `
                 role="group"
               >
                 <label
-                  class="text-sm font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>[data-slot=field]]:p-4 has-data-[state=checked]:bg-primary/5 has-data-[state=checked]:border-primary dark:has-data-[state=checked]:bg-primary/10 sr-only"
+                  class="text-sm font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>[data-slot=field]]:p-4 has-[[data-state=checked]]:bg-primary/5 has-[[data-state=checked]]:border-primary dark:has-[[data-state=checked]]:bg-primary/10 sr-only"
                   data-slot="field-label"
                   for="id-1"
                 >
@@ -531,7 +531,7 @@ exports[`Snapshots the code screen 1`] = `
                   data-slot="widget-otp-resend"
                 >
                   <button
-                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-button text-button-text-size leading-button transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 text-link-text font-normal underline-offset-4 hover:text-link-hover-text hover:underline h-auto justify-start p-0"
+                    class="inline-flex items-center gap-2 whitespace-nowrap rounded-button text-button-text-size leading-button transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 bg-transparent text-link-text font-normal underline-offset-4 hover:text-link-hover-text hover:underline h-auto justify-start p-0"
                     type="button"
                   >
                     <svg
@@ -588,7 +588,7 @@ exports[`Snapshots the confirmation screen 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div
@@ -660,7 +660,7 @@ exports[`Snapshots the email screen 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div
@@ -744,7 +744,7 @@ exports[`Snapshots the passkey screen 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div
@@ -806,7 +806,7 @@ exports[`Snapshots the passkey screen 1`] = `
                 role="group"
               >
                 <label
-                  class="text-sm font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>[data-slot=field]]:p-4 has-data-[state=checked]:bg-primary/5 has-data-[state=checked]:border-primary dark:has-data-[state=checked]:bg-primary/10"
+                  class="text-sm font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70 group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:rounded-md has-[>[data-slot=field]]:border [&>[data-slot=field]]:p-4 has-[[data-state=checked]]:bg-primary/5 has-[[data-state=checked]]:border-primary dark:has-[[data-state=checked]]:bg-primary/10"
                   data-slot="field-label"
                   for="id-1"
                 >
