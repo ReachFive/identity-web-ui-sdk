@@ -9,7 +9,7 @@ exports[`Snapshot basic 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div>
@@ -18,12 +18,12 @@ exports[`Snapshot basic 1`] = `
           tabindex="-1"
         >
           <div
-            class="group/item-group flex w-full flex-col has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2 gap-2"
+            class="group/item-group flex w-full flex-col has-[[data-size=sm]]:gap-2.5 has-[[data-size=xs]]:gap-2 gap-2"
             data-slot="item-group"
             role="list"
           >
             <div
-              class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
               data-size="default"
               data-slot="widget-mfa-credential"
               data-variant="outline"
@@ -91,7 +91,7 @@ exports[`Snapshot basic 1`] = `
               </div>
             </div>
             <div
-              class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
               data-size="default"
               data-slot="widget-mfa-credential"
               data-variant="outline"
@@ -174,7 +174,7 @@ exports[`Snapshot client theme 1`] = `
     class="r5-theme-1gnpkpc r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div>
@@ -183,12 +183,12 @@ exports[`Snapshot client theme 1`] = `
           tabindex="-1"
         >
           <div
-            class="group/item-group flex w-full flex-col has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2 gap-2"
+            class="group/item-group flex w-full flex-col has-[[data-size=sm]]:gap-2.5 has-[[data-size=xs]]:gap-2 gap-2"
             data-slot="item-group"
             role="list"
           >
             <div
-              class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
               data-size="default"
               data-slot="widget-mfa-credential"
               data-variant="outline"
@@ -301,7 +301,7 @@ exports[`Snapshot client theme 1`] = `
               </div>
             </div>
             <div
-              class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
               data-size="default"
               data-slot="widget-mfa-credential"
               data-variant="outline"
@@ -431,7 +431,7 @@ exports[`Snapshot empty 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div>
@@ -440,7 +440,7 @@ exports[`Snapshot empty 1`] = `
           tabindex="-1"
         >
           <div
-            class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-center gap-3 rounded border-dashed px-3.5 py-4"
+            class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-center gap-3 rounded border-dashed px-3.5 py-4"
             data-size="default"
             data-slot="item"
             data-variant="outline"
@@ -497,7 +497,7 @@ exports[`Snapshot removal confirmation 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div>
@@ -506,12 +506,12 @@ exports[`Snapshot removal confirmation 1`] = `
           tabindex="-1"
         >
           <div
-            class="group/item-group flex w-full flex-col has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2 gap-2"
+            class="group/item-group flex w-full flex-col has-[[data-size=sm]]:gap-2.5 has-[[data-size=xs]]:gap-2 gap-2"
             data-slot="item-group"
             role="list"
           >
             <div
-              class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3 opacity-45"
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3 opacity-45"
               data-size="default"
               data-slot="widget-mfa-credential"
               data-variant="outline"
@@ -625,7 +625,7 @@ exports[`Snapshot removal confirmation 1`] = `
               </div>
             </div>
             <div
-              class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded border-0 p-0"
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded border-0 p-0"
               data-size="default"
               data-slot="widget-mfa-credential"
               data-variant="outline"
@@ -713,7 +713,7 @@ exports[`Snapshot: with passkeys 1`] = `
     class="r5-theme-1bkmqrd r5-widget"
   >
     <div
-      class="text-[length:var(--font-size)] transition-[transform,opacity] duration-[400ms] ease-[ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
+      class="text-[length:var(--font-size)] transition-[transform,opacity] [transition-duration:400ms] [transition-timing-function:ease] opacity-0 mx-auto max-w-widget-max-width rounded bg-background p-[calc(var(--spacing)*2)]"
       data-slot="widget-content"
     >
       <div>
@@ -722,12 +722,12 @@ exports[`Snapshot: with passkeys 1`] = `
           tabindex="-1"
         >
           <div
-            class="group/item-group flex w-full flex-col has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2 gap-2"
+            class="group/item-group flex w-full flex-col has-[[data-size=sm]]:gap-2.5 has-[[data-size=xs]]:gap-2 gap-2"
             data-slot="item-group"
             role="list"
           >
             <div
-              class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
               data-size="default"
               data-slot="widget-mfa-credential"
               data-variant="outline"
@@ -794,7 +794,7 @@ exports[`Snapshot: with passkeys 1`] = `
               </div>
             </div>
             <div
-              class="group/item [a]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border gap-3 rounded px-3.5 py-3 relative items-center has-[button:hover]:bg-button-subtle-bg has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring/50"
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border gap-3 rounded px-3.5 py-3 relative items-center has-[button:hover]:bg-button-subtle-bg has-[button:focus-visible]:border-ring has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-ring/50"
               data-size="default"
               data-slot="widget-mfa-passkeys"
               data-variant="outline"
