@@ -1186,12 +1186,41 @@ describe('Labels', () => {
 });
 
 describe('Snapshots', () => {
+    /** Attributes holding a React `useId` value, which depends on the tests run before. */
+    const ID_ATTRIBUTES = ['id', 'for', 'aria-labelledby', 'aria-describedby', 'aria-controls'];
+    /** Caret position written by input-otp only when the browser reports a selection change. */
+    const SELECTION_ATTRIBUTES = ['data-input-otp-mss', 'data-input-otp-mse'];
+
+    /** A copy of the DOM without the values that change from one run to the next. */
+    const stable = (container: HTMLElement) => {
+        // eslint-disable-next-line testing-library/no-container
+        const copy = container.cloneNode(true) as HTMLElement;
+        const ids = new Map<string, string>();
+        const stableId = (id: string) => {
+            if (!ids.has(id)) ids.set(id, `id-${ids.size + 1}`);
+            return ids.get(id);
+        };
+        // eslint-disable-next-line testing-library/no-node-access
+        copy.querySelectorAll('*').forEach(element => {
+            SELECTION_ATTRIBUTES.forEach(name => element.removeAttribute(name));
+            ID_ATTRIBUTES.forEach(name => {
+                const value = element.getAttribute(name);
+                if (value === null) return;
+                element.setAttribute(
+                    name,
+                    value.replace(/:r[0-9a-z]+:/g, id => stableId(id) ?? id)
+                );
+            });
+        });
+        return copy;
+    };
+
     test('the choice screen', async () => {
         listMfaCredentials.mockResolvedValue(credentialsList(emailCredential));
         const { container } = await renderWidget();
         await enabledGroup();
 
-        expect(container).toMatchSnapshot();
+        expect(stable(container)).toMatchSnapshot();
     });
 
     test('the passkey screen', async () => {
@@ -1201,7 +1230,7 @@ describe('Snapshots', () => {
         await user.click(await screen.findByRole('button', { name: /^mfa\.passkey/ }));
         await screen.findByLabelText('mfa.passkey.deviceName');
 
-        expect(container).toMatchSnapshot();
+        expect(stable(container)).toMatchSnapshot();
     });
 
     test('the email screen', async () => {
@@ -1213,7 +1242,7 @@ describe('Snapshots', () => {
         await user.click(await screen.findByRole('button', { name: 'Email' }));
         await screen.findByText('mfa.email.intro');
 
-        expect(container).toMatchSnapshot();
+        expect(stable(container)).toMatchSnapshot();
     });
 
     test('the code screen', async () => {
@@ -1229,7 +1258,7 @@ describe('Snapshots', () => {
         await user.click(screen.getByRole('button', { name: 'mfa.sendCode' }));
         await screen.findByRole('heading', { name: 'mfa.code.title' });
 
-        expect(container).toMatchSnapshot();
+        expect(stable(container)).toMatchSnapshot();
     });
 
     test('the confirmation screen', async () => {
@@ -1242,7 +1271,7 @@ describe('Snapshots', () => {
         await user.click(screen.getByRole('button', { name: 'mfa.passkey.create' }));
         await screen.findByRole('heading', { name: 'mfa.factorAdded.passkey' });
 
-        expect(container).toMatchSnapshot();
+        expect(stable(container)).toMatchSnapshot();
     });
 });
 
