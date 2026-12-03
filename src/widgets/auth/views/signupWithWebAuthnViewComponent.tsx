@@ -82,8 +82,8 @@ export const SignupWithWebAuthnView = ({
     signupFields = ['given_name', 'family_name', 'email'],
     showLabels = false,
     userAgreement,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: SignupWithWebAuthnViewProps) => {
     const coreClient = useReachfive();
     // const config = useConfig();

@@ -151,8 +151,8 @@ interface MainViewProps {
 const MainView = withCredentials(
     ({
         accessToken,
-        onError = (() => {}) as OnError,
-        onSuccess = (() => {}) as OnSuccess,
+        onError = () => {},
+        onSuccess = () => {},
         phoneNumberOptions,
         requireMfaRegistration = false,
         showIntro = true,
@@ -420,8 +420,8 @@ type VerificationCodeViewState = (
 const VerificationCodeView = ({
     accessToken,
     action,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
     showIntro = true,
     allowTrustDevice = false,
 }: VerificationCodeViewProps) => {

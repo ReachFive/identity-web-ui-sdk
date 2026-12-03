@@ -129,8 +129,8 @@ function DeviceClassIcon({ deviceClass }: { deviceClass: TrustedDeviceMetadata['
 export const TrustedDeviceList = ({
     accessToken,
     showRemoveTrustedDevice,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: TrustedDeviceProps) => {
     const [isOpen, setIsOpen] = React.useState(false);
     const [trustedDevices, setTrustedDevices] = React.useState<TrustedDevice[]>([]);

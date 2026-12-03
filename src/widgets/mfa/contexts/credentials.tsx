@@ -57,7 +57,7 @@ const withCredentials = <P extends object>(WrappedComponent: React.ComponentType
     const ComponentWithCredentialsContext = (props: P & CredentialsProviderProps) => {
         return (
             <CredentialsProvider accessToken={props.accessToken} credentials={props.credentials}>
-                <WrappedComponent {...(props as P)} />
+                <WrappedComponent {...props} />
             </CredentialsProvider>
         );
     };

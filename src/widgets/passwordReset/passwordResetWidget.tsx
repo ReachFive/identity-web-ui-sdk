@@ -37,8 +37,8 @@ interface MainViewProps {
 const MainView = ({
     authentication,
     canShowPassword = false,
-    onSuccess = (() => {}) as OnSuccess,
-    onError = (() => {}) as OnError,
+    onSuccess = () => {},
+    onError = () => {},
     showLabels = false,
 }: PropsWithAuthentication<MainViewProps>) => {
     const coreClient = useReachfive();

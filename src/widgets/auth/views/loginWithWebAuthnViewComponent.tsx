@@ -73,8 +73,8 @@ export const LoginWithWebAuthnView = ({
     showLabels = false,
     socialProviders,
     allowAccountRecovery,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: LoginWithWebAuthnViewProps) => {
     const coreClient = useReachfive();
     const { goTo } = useRouting();

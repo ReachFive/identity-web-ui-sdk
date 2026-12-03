@@ -43,8 +43,8 @@ const MainView = ({
     accessToken,
     showLabels = false,
     phoneNumberOptions,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: MainViewProps) => {
     const coreClient = useReachfive();
     const i18n = useI18n();
@@ -113,8 +113,8 @@ type VerificationCodeViewState = {
 
 const VerificationCodeView = ({
     accessToken,
-    onSuccess = (() => {}) as OnSuccess,
-    onError = (() => {}) as OnError,
+    onSuccess = () => {},
+    onError = () => {},
 }: VerificationCodeViewProps) => {
     const coreClient = useReachfive();
     const i18n = useI18n();

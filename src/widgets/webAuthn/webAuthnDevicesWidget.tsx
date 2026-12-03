@@ -140,8 +140,8 @@ function WebAuthnDevices({
     accessToken,
     devices: initDevices,
     showLabels = false,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: WebAuthnDevicesProps) {
     const coreClient = useReachfive();
     const i18n = useI18n();
