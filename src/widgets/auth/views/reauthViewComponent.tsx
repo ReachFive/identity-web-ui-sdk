@@ -57,8 +57,8 @@ export const ReauthView = ({
     showLabels = false,
     socialProviders,
     action,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: PropsWithSession<ReauthViewProps>) => {
     const coreClient = useReachfive();
     const i18n = useI18n();

@@ -123,11 +123,7 @@ interface IdentityListProps {
     onError?: OnError;
 }
 
-const IdentityList = ({
-    identities = [],
-    onError = (() => {}) as OnError,
-    unlink,
-}: IdentityListProps) => {
+const IdentityList = ({ identities = [], onError = () => {}, unlink }: IdentityListProps) => {
     const i18n = useI18n();
     const { customProviders } = useConfig();
     const [error, setError] = useState<UserError | undefined>();

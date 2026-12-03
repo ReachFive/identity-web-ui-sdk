@@ -40,8 +40,8 @@ export type VerificationCodeFormData = { verificationCode: string };
 export const VerificationCodeView = ({
     auth,
     captcha,
-    onSuccess = (() => {}) as OnSuccess,
-    onError = (() => {}) as OnError,
+    onSuccess = () => {},
+    onError = () => {},
 }: WithCaptchaProps<VerificationCodeViewProps>) => {
     const coreClient = useReachfive();
     const i18n = useI18n();

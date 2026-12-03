@@ -286,7 +286,7 @@ function renderField<
                 <PhoneNumberField
                     {...props}
                     showLabels={showLabels}
-                    value={value as string | undefined}
+                    value={value}
                     onChange={(v: string | undefined) => onChange(transform?.output(v) ?? v)}
                     {...(transform?.input(value) ?? {})}
                     {...field}

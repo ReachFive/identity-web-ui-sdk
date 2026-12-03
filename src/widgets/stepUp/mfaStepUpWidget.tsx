@@ -72,8 +72,8 @@ export interface MainViewProps {
 export const MainView = ({
     accessToken,
     auth,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
     showIntro = true,
     showStepUpStart = true,
     allowTrustDevice = false,
@@ -161,7 +161,7 @@ type StepUpResponse = RequiredProperty<PasswordlessResponse, 'challengeId'>;
 type StepUpHandlerResponse = StepUpResponse & StepUpFormData;
 
 export const FaSelectionView = ({
-    onError = (() => {}) as OnError,
+    onError = () => {},
     onSuccess,
     ...props
 }: FaSelectionViewProps) => {
@@ -265,8 +265,8 @@ export type VerificationCodeViewProps = Prettify<
 >;
 
 export const VerificationCodeView = ({
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
     ...props
 }: VerificationCodeViewProps) => {
     const coreClient = useReachfive();

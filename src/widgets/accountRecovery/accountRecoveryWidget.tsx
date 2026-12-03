@@ -51,8 +51,8 @@ const PasskeysExplanation = () => {
 const NewPasskey = ({
     authentication,
     allowCreatePassword = true,
-    onSuccess = (() => {}) as OnSuccess,
-    onError = (() => {}) as OnError,
+    onSuccess = () => {},
+    onError = () => {},
 }: PropsWithAuthentication<MainViewProps>) => {
     const coreClient = useReachfive();
     const i18n = useI18n();
@@ -136,8 +136,8 @@ const PasswordSuccessView = ({ loginLink }: SuccessViewProps) => {
 
 export const NewPasswordView = ({
     authentication,
-    onSuccess = (() => {}) as OnSuccess,
-    onError = (() => {}) as OnError,
+    onSuccess = () => {},
+    onError = () => {},
     showLabels = false,
 }: PropsWithAuthentication<MainViewProps>) => {
     const coreClient = useReachfive();

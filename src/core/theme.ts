@@ -123,7 +123,7 @@ export const baseInputTheme = {
     focusBoxShadow: inputBtnFocusBoxShadow,
 };
 
-export const buildTheme = (themeOptions: ThemeOptions = {} as Partial<ThemeOptions>): Theme => {
+export const buildTheme = (themeOptions: ThemeOptions = {}): Theme => {
     const {
         link: customLink,
         input: customInput,

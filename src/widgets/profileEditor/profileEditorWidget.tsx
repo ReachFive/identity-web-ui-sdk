@@ -57,8 +57,8 @@ interface ProfileEditorProps {
 
 const ProfileEditor = ({
     accessToken,
-    onSuccess = (() => {}) as OnSuccess,
-    onError = (() => {}) as OnError,
+    onSuccess = () => {},
+    onError = () => {},
     phoneNumberOptions,
     profile,
     redirectUrl,
@@ -156,20 +156,17 @@ export default createWidget<ProfileEditorWidgetProps, ProfileEditorProps>({
                  * le mieux serait même que `consents` soit un array et non un map.
                  * Mais bon, difficile de changer ça maintenant sans créer un breaking change pour les utilisateurs de l'api ou du sdk core...
                  */
-                .then(
-                    ({ consents, ...profile }) =>
-                        ({
-                            ...profile,
-                            consents: consents
-                                ? Object.fromEntries(
-                                      Object.entries(consents).map(([key, value]) => [
-                                          key,
-                                          camelCaseProperties(value) as UserConsent,
-                                      ])
-                                  )
-                                : undefined,
-                        }) as Profile
-                ) /** @todo check api response key format in sdk core */
+                .then(({ consents, ...profile }) => ({
+                    ...profile,
+                    consents: consents
+                        ? Object.fromEntries(
+                              Object.entries(consents).map(([key, value]) => [
+                                  key,
+                                  camelCaseProperties(value) as UserConsent,
+                              ])
+                          )
+                        : undefined,
+                })) /** @todo check api response key format in sdk core */
                 .then((profile: Profile) => {
                     const filteredProfileConsents =
                         profile.consents && Object.keys(profile.consents).length > 0

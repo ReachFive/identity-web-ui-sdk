@@ -132,8 +132,8 @@ export const MfaList = withCredentials(
     ({
         accessToken,
         showRemoveMfaCredential,
-        onError = (() => {}) as OnError,
-        onSuccess = (() => {}) as OnSuccess,
+        onError = () => {},
+        onSuccess = () => {},
     }: MfaListProps) => {
         const [isOpen, setIsOpen] = React.useState(false);
         const [loading, setLoading] = React.useState(false);

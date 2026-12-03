@@ -38,8 +38,8 @@ export const QuickLoginView = ({
     allowWebAuthnLogin = false,
     auth,
     session,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: PropsWithSession<QuickLoginViewProps>) => {
     const i18n = useI18n();
 
