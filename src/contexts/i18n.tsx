@@ -5,6 +5,9 @@ import i18n, { Resource, ResourceKey, TFunction } from 'i18next';
 
 export type I18nMessages = Record<string, ResourceKey>;
 
+const TRANSLATION_NS = 'translation';
+const DEFAULT_NS = 'default';
+
 export interface Props {
     defaultMessages?: I18nMessages;
     messages?: I18nMessages;
@@ -32,16 +35,17 @@ function canonicalLocale(code: string): string {
 }
 
 /**
- * `messages` holds either the translations of `locale`, or translations keyed by language.
+ * `messages` holds either the translations of `locale`, or translations keyed by language. Returns
+ * them keyed by canonical language.
  */
-function localizedResources(messages: I18nMessages, lng: string): Resource {
+function translationsByLanguage(messages: I18nMessages, lng: string): Record<string, ResourceKey> {
     const isKeyedByLanguage = Object.keys(messages).some(key => canonicalLocale(key) === lng);
-    if (!isKeyedByLanguage) return { [lng]: { translation: messages } };
+    if (!isKeyedByLanguage) return { [lng]: messages };
 
     return Object.fromEntries(
         Object.entries(messages).map(([language, translation]) => [
             canonicalLocale(language),
-            { translation },
+            translation,
         ])
     );
 }
@@ -54,6 +58,13 @@ export function I18nProvider({
 }: PropsWithChildren<Props>): JSX.Element | null {
     const lng = canonicalLocale(locale);
     const instance = i18n.createInstance();
+    const translations = translationsByLanguage(messages, lng);
+    const resources: Resource = Object.fromEntries(
+        Object.entries(translations).map(([language, translation]) => [
+            language,
+            { [TRANSLATION_NS]: translation },
+        ])
+    );
     instance.use(initReactI18next).init(
         {
             lng,
@@ -62,14 +73,17 @@ export function I18nProvider({
                 prefix: '{',
                 suffix: '}',
             },
-            fallbackLng: 'default',
+            fallbackLng: 'dev',
+            // Default messages live in their own namespace under the configured language (not
+            // under a pseudo-language), so plural forms follow that language's rules.
+            ns: [TRANSLATION_NS, DEFAULT_NS],
+            defaultNS: TRANSLATION_NS,
+            fallbackNS: DEFAULT_NS,
             // An empty custom message hides the text instead of showing the default one.
             returnEmptyString: true,
             resources: {
-                default: {
-                    translation: defaultMessages,
-                },
-                ...localizedResources(messages, lng),
+                ...resources,
+                [lng]: { ...resources[lng], [DEFAULT_NS]: defaultMessages },
             },
         },
         err => {
