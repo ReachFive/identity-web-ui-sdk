@@ -74,6 +74,10 @@ function Form<TFieldValues extends FieldValues = FieldValues, R = void>({
             phoneNumberOptions,
         });
     }, [fields, config, errorArchivedConsents, phoneNumberOptions]);
+    // the legend explains the asterisk: without a required field, there is none to explain
+    const hasRequiredField = fieldDefinitions.some(
+        definition => !('staticContent' in definition) && definition.required === true
+    );
 
     const defaultValues = React.useMemo(
         () =>
@@ -253,7 +257,7 @@ function Form<TFieldValues extends FieldValues = FieldValues, R = void>({
                             </Button>
                         )}
 
-                        {showLabels && (
+                        {showLabels && hasRequiredField && (
                             <p
                                 className="flex w-full leading-snug justify-center gap-2 text-sm text-muted-foreground"
                                 aria-hidden="true"
