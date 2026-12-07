@@ -17,12 +17,16 @@ export function useStepUpToken(token: string, renew?: () => Promise<string>): Ta
     const { stepUpTokenMaxUses } = useConfig();
     const maxUses = stepUpTokenMaxUses ?? DEFAULT_STEP_UP_TOKEN_MAX_USES;
     const current = useRef({ token, uses: 0 });
+    // the latest `renew`, so the returned function stays the same across renders
+    const renewRef = useRef(renew);
+    renewRef.current = renew;
 
     return useCallback(async () => {
-        if (renew && current.current.uses >= maxUses) {
-            current.current = { token: await renew(), uses: 0 };
+        const renewToken = renewRef.current;
+        if (renewToken && current.current.uses >= maxUses) {
+            current.current = { token: await renewToken(), uses: 0 };
         }
         current.current = { ...current.current, uses: current.current.uses + 1 };
         return current.current.token;
-    }, [renew, maxUses]);
+    }, [maxUses]);
 }
