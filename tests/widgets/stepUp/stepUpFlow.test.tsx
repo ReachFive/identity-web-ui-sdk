@@ -562,6 +562,42 @@ describe('StepUpFlow', () => {
             expect(onError).toHaveBeenCalledWith(error);
         });
 
+        test('offers to sign in again when the API refuses the token at the passkey', async () => {
+            const error = {
+                errorId: '1',
+                error: 'invalid_request',
+                errorDescription: 'Invalid token',
+                errorMessageKey: 'error.authn.mfa.stepup.invalidToken',
+            };
+            achieveStepUpWithWebAuthn.mockRejectedValueOnce(error);
+            const onRestart = jest.fn();
+            const user = userEvent.setup();
+            renderFlow({ amr: passkeyAmr, onRestart }, { webAuthn: true });
+
+            await user.click(passkeyCard());
+            await user.click(await screen.findByRole('button', { name: 'mfa.stepUp.signInAgain' }));
+
+            expect(screen.getByText('mfa.stepUp.expired')).toBeInTheDocument();
+            expect(onRestart).toHaveBeenCalledTimes(1);
+            expect(onError).toHaveBeenCalledWith(error);
+        });
+
+        test('without onRestart, shows a refused token as any other error', async () => {
+            achieveStepUpWithWebAuthn.mockRejectedValueOnce({
+                errorId: '1',
+                error: 'invalid_request',
+                errorDescription: 'Invalid token',
+                errorMessageKey: 'error.authn.mfa.stepup.invalidToken',
+            });
+            const user = userEvent.setup();
+            renderFlow({ amr: passkeyAmr }, { webAuthn: true });
+
+            await user.click(passkeyCard());
+
+            expect(await screen.findByRole('alert')).toBeInTheDocument();
+            expect(screen.queryByText('mfa.stepUp.expired')).not.toBeInTheDocument();
+        });
+
         test('stays in place when the passkey is cancelled', async () => {
             const error = new DOMException('cancelled', 'NotAllowedError');
             achieveStepUpWithWebAuthn.mockRejectedValueOnce(error);

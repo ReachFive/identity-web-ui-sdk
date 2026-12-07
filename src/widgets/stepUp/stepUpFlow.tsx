@@ -157,7 +157,7 @@ export function StepUpFlow({
             // kept closed after a success: the page is about to leave
             passkeyOpen.current = false;
             if (!isPasskeyCancelled(failure)) setError(failure);
-            onError(failure);
+            reportError(failure);
             return;
         }
         onSuccess({ name: 'login_2nd_step', authType: 'webauthn', authResult });
