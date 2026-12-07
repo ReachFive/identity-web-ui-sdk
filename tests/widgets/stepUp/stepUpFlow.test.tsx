@@ -328,7 +328,8 @@ describe('StepUpFlow', () => {
         renderFlow({ amr: ['webauthn', 'totp'] }, { webAuthn: false }, { strict: true });
 
         expect(screen.getByRole('heading', { name: 'mfa.stepUp.title' })).toBeInTheDocument();
-        expect(screen.getByRole('alert')).toHaveTextContent('unexpectedErrorOccurred');
+        expect(screen.getByText('mfaList.empty')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
         await waitFor(() => expect(onError).toHaveBeenCalledTimes(1));
         expect(onError).toHaveBeenCalledWith(expect.any(Error));
         expect(screen.queryByRole('button')).not.toBeInTheDocument();
@@ -580,6 +581,28 @@ describe('StepUpFlow', () => {
 
             expect(achieveStepUpWithWebAuthn).toHaveBeenCalledTimes(2);
             await waitFor(() => expect(onSuccess).toHaveBeenCalledTimes(1));
+        });
+
+        test('renews the token when cancelled passkey prompts have used it up (CA-7407)', async () => {
+            const cancelled = new DOMException('cancelled', 'NotAllowedError');
+            achieveStepUpWithWebAuthn.mockRejectedValue(cancelled);
+            const renewToken = jest.fn<() => Promise<string>>().mockResolvedValue('tkn-2');
+            const user = userEvent.setup();
+            renderFlow({ amr: passkeyAmr, renewToken }, { webAuthn: true, stepUpTokenMaxUses: 2 });
+
+            await user.click(passkeyCard());
+            await user.click(passkeyCard());
+            await waitFor(() => expect(achieveStepUpWithWebAuthn).toHaveBeenCalledTimes(2));
+            expect(renewToken).not.toHaveBeenCalled();
+
+            await user.click(passkeyCard());
+
+            await waitFor(() => expect(achieveStepUpWithWebAuthn).toHaveBeenCalledTimes(3));
+            expect(renewToken).toHaveBeenCalledTimes(1);
+            expect(achieveStepUpWithWebAuthn).toHaveBeenLastCalledWith(
+                expect.objectContaining({ stepUpToken: 'tkn-2' })
+            );
+            expect(screen.queryByRole('alert')).not.toBeInTheDocument();
         });
 
         test('does not start a passkey alone', () => {

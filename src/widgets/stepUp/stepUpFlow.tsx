@@ -17,13 +17,20 @@ import { useTrustDeviceLabel } from '@/widgets/mfa/trustDeviceField';
 import { challengeOf, StepUpCodeView } from '@/widgets/stepUp/codeView';
 import { StepUpFactorRow } from '@/widgets/stepUp/factorRow';
 import { stepUpFactors, type CodeFactor } from '@/widgets/stepUp/factors';
+import { StepUpNoFactorView } from '@/widgets/stepUp/noFactorView';
 import { PasskeyCard } from '@/widgets/stepUp/passkeyCard';
+import { useStepUpToken } from '@/widgets/stepUp/stepUpToken';
 
 import type { OnError, OnSuccess } from '@/types';
 
 export interface StepUpFlowProps {
     /** The step-up token every code is sent with. */
     token: string;
+    /**
+     * Requests a new step-up token, used once the current one has reached the number of uses the
+     * API allows. Without it, the flow keeps the first token.
+     */
+    renewToken?: () => Promise<string>;
     /** The factors the token accepts. */
     amr: string[];
     auth?: AuthOptions;
@@ -79,6 +86,7 @@ function TrustDeviceCheckbox({ checked, onChange }: TrustDeviceCheckboxProps) {
  */
 export function StepUpFlow({
     token,
+    renewToken,
     amr,
     auth,
     allowTrustDevice,
@@ -88,6 +96,7 @@ export function StepUpFlow({
     const client = useReachfive();
     const i18n = useI18n();
     const config = useConfig();
+    const takeToken = useStepUpToken(token, renewToken);
     const { passkey, codeFactors } = stepUpFactors(amr, config);
     const noFactor = !passkey && codeFactors.length === 0;
     // a single factor needs no choice: its code is sent at once, unless the passkey comes first
@@ -128,7 +137,7 @@ export function StepUpFlow({
         let authResult: AuthResult;
         try {
             authResult = await client.achieveStepUpWithWebAuthn({
-                stepUpToken: token,
+                stepUpToken: await takeToken(),
                 trustDevice,
             });
         } catch (failure) {
@@ -146,7 +155,8 @@ export function StepUpFlow({
         setSending(authType);
         setError(null);
         try {
-            const response = await client.startPasswordless({ authType, stepUp: token });
+            const stepUp = await takeToken();
+            const response = await client.startPasswordless({ authType, stepUp });
             setChallenge({ authType, challengeId: challengeOf(response) });
             return true;
         } catch (failure) {
@@ -185,7 +195,7 @@ export function StepUpFlow({
             return challenge ? (
                 <StepUpCodeView
                     {...challenge}
-                    token={token}
+                    takeToken={takeToken}
                     auth={auth}
                     allowTrustDevice={allowTrustDevice}
                     defaultTrustDevice={trustDevice}
@@ -228,16 +238,7 @@ export function StepUpFlow({
                 </div>
             );
         }
-        if (noFactor) {
-            return (
-                <div className="space-y-4">
-                    <ViewHeader title={i18n('mfa.stepUp.title')} />
-                    <Alert variant="destructive">
-                        <AlertTitle className="mb-0">{i18n('unexpectedErrorOccurred')}</AlertTitle>
-                    </Alert>
-                </div>
-            );
-        }
+        if (noFactor) return <StepUpNoFactorView />;
         if (!passkey) {
             return (
                 <div className="space-y-4">

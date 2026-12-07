@@ -10,15 +10,14 @@ import { useI18n } from '@/contexts/i18n';
 import { useReachfive } from '@/contexts/reachfive';
 import { useTrustDeviceField } from '@/widgets/mfa/trustDeviceField';
 import { completeStepUp } from '@/widgets/stepUp/redirect';
+import { DEFAULT_STEP_UP_TOKEN_MAX_USES, type TakeStepUpToken } from '@/widgets/stepUp/stepUpToken';
 
 import type { OnError, OnSuccess } from '@/types';
 import type { CodeFactor } from '@/widgets/stepUp/factors';
 
-/** The default of `step-up-token.max_trials`, when the remote settings do not tell. */
-const DEFAULT_STEP_UP_TOKEN_MAX_USES = 3;
-
 export interface StepUpCodeViewProps {
-    token: string;
+    /** Hands out the step-up token a new code is sent with. */
+    takeToken: TakeStepUpToken;
     authType: CodeFactor;
     /** The challenge of the code first sent. */
     challengeId: string;
@@ -44,7 +43,7 @@ export function challengeOf(response: PasswordlessResponse): string {
 
 /** Code entry screen of a step-up. */
 export function StepUpCodeView({
-    token,
+    takeToken,
     authType,
     challengeId: firstChallengeId,
     auth,
@@ -63,10 +62,11 @@ export function StepUpCodeView({
     const trustDeviceField = useTrustDeviceField(defaultTrustDevice);
 
     const fields = useMemo(() => {
-        // a new code can only be sent with the step-up token the first one was sent with
+        // each code sent uses the step-up token once
         const resend = async () => {
             try {
-                const response = await client.startPasswordless({ authType, stepUp: token });
+                const stepUp = await takeToken();
+                const response = await client.startPasswordless({ authType, stepUp });
                 setChallengeId(challengeOf(response));
             } catch (error) {
                 onError(error);
@@ -83,7 +83,15 @@ export function StepUpCodeView({
             },
             ...(showTrustDevice ? [trustDeviceField] : []),
         ];
-    }, [client, authType, token, stepUpTokenMaxUses, showTrustDevice, trustDeviceField, onError]);
+    }, [
+        client,
+        authType,
+        takeToken,
+        stepUpTokenMaxUses,
+        showTrustDevice,
+        trustDeviceField,
+        onError,
+    ]);
 
     const verify = async ({ verificationCode, trustDevice }: CodeFormData) => {
         const authResult = await client.verifyMfaPasswordless({

@@ -443,13 +443,21 @@ describe('Passkey enrollment', () => {
         expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     });
 
-    test('requires a device name', async () => {
+    test('creates a passkey without a device name, named after the platform as Core does', async () => {
+        jest.spyOn(window.navigator, 'platform', 'get').mockReturnValue('MacIntel');
+        addNewWebAuthnDevice.mockResolvedValue(undefined as never);
         const user = await openPasskeyScreen();
 
+        expect(screen.getByLabelText('mfa.passkey.deviceName')).not.toBeRequired();
         await user.click(screen.getByRole('button', { name: 'mfa.passkey.create' }));
 
-        expect(await screen.findByText('validation.required')).toBeInTheDocument();
-        expect(addNewWebAuthnDevice).not.toHaveBeenCalled();
+        await waitFor(() => expect(addNewWebAuthnDevice).toHaveBeenCalledTimes(1));
+        expect(addNewWebAuthnDevice.mock.calls[0][1] || undefined).toBeUndefined();
+        expect(screen.queryByText('validation.required')).not.toBeInTheDocument();
+        expect(
+            await screen.findByRole('heading', { name: 'mfa.factorAdded.passkey' })
+        ).toBeInTheDocument();
+        expect(screen.getByText('You can now use MacIntel')).toBeInTheDocument();
     });
 
     test('stays on the screen and reports a refused creation', async () => {
