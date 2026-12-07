@@ -27,6 +27,77 @@ exports[`Snapshot basic 1`] = `
               data-size="default"
               data-slot="widget-mfa-credential"
               data-variant="outline"
+              id="credential-identifier"
+              role="listitem"
+            >
+              <div
+                aria-hidden="true"
+                class="flex shrink-0 items-center justify-center gap-2 group-has-[[data-slot=item-description]]/item:translate-y-0.5 group-has-[[data-slot=item-description]]/item:self-start [&_svg]:pointer-events-none size-8 rounded [&_svg]:size-4 bg-success/10 text-success"
+                data-slot="item-media"
+                data-variant="default"
+              >
+                <svg
+                  class="lucide lucide-mail"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    height="16"
+                    rx="2"
+                    width="20"
+                    x="2"
+                    y="4"
+                  />
+                  <path
+                    d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                  />
+                </svg>
+              </div>
+              <div
+                class="flex flex-1 flex-col [&+[data-slot=item-content]]:flex-none min-w-0 gap-0.5"
+                data-slot="item-content"
+              >
+                <div
+                  class="flex items-center gap-2 text-sm leading-snug w-auto font-semibold text-foreground [overflow-wrap:anywhere]"
+                  data-slot="item-title"
+                >
+                  Email
+                </div>
+                <p
+                  class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
+                  data-slot="item-description"
+                >
+                  <span
+                    class="[overflow-wrap:anywhere]"
+                  >
+                    root@reach5.co
+                  </span>
+                </p>
+                <p
+                  class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
+                  data-slot="item-description"
+                >
+                  Created on 
+                  <time
+                    datetime="2022-09-21"
+                  >
+                    21/09/2022
+                  </time>
+                </p>
+              </div>
+            </div>
+            <div
+              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
+              data-size="default"
+              data-slot="widget-mfa-credential"
+              data-variant="outline"
               id="credential-33612345678"
               role="listitem"
             >
@@ -69,80 +140,17 @@ exports[`Snapshot basic 1`] = `
                   class="flex items-center gap-2 text-sm leading-snug w-auto font-semibold text-foreground [overflow-wrap:anywhere]"
                   data-slot="item-title"
                 >
-                  33612345678
-                </div>
-                <p
-                  class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
-                  data-slot="item-description"
-                >
                   Phone number
-                </p>
-                <p
-                  class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
-                  data-slot="item-description"
-                >
-                  Created on 
-                  <time
-                    datetime="2022-09-21"
-                  >
-                    21/09/2022
-                  </time>
-                </p>
-              </div>
-            </div>
-            <div
-              class="group/item [a&]:hover:bg-accent/50 focus-visible:border-ring focus-visible:ring-ring/50 [a&]:transition-colors flex flex-wrap border text-sm outline-none transition-colors duration-100 focus-visible:ring-[3px] border-border items-start gap-3 rounded px-3.5 py-3"
-              data-size="default"
-              data-slot="widget-mfa-credential"
-              data-variant="outline"
-              id="credential-identifier"
-              role="listitem"
-            >
-              <div
-                aria-hidden="true"
-                class="flex shrink-0 items-center justify-center gap-2 group-has-[[data-slot=item-description]]/item:translate-y-0.5 group-has-[[data-slot=item-description]]/item:self-start [&_svg]:pointer-events-none size-8 rounded [&_svg]:size-4 bg-success/10 text-success"
-                data-slot="item-media"
-                data-variant="default"
-              >
-                <svg
-                  class="lucide lucide-mail"
-                  fill="none"
-                  height="24"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                  width="24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect
-                    height="16"
-                    rx="2"
-                    width="20"
-                    x="2"
-                    y="4"
-                  />
-                  <path
-                    d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
-                  />
-                </svg>
-              </div>
-              <div
-                class="flex flex-1 flex-col [&+[data-slot=item-content]]:flex-none min-w-0 gap-0.5"
-                data-slot="item-content"
-              >
-                <div
-                  class="flex items-center gap-2 text-sm leading-snug w-auto font-semibold text-foreground [overflow-wrap:anywhere]"
-                  data-slot="item-title"
-                >
-                  root@reach5.co
                 </div>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
                   data-slot="item-description"
                 >
-                  Email
+                  <span
+                    class="[overflow-wrap:anywhere]"
+                  >
+                    33612345678
+                  </span>
                 </p>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
@@ -233,13 +241,17 @@ exports[`Snapshot client theme 1`] = `
                   class="flex items-center gap-2 text-sm leading-snug w-auto font-semibold text-foreground [overflow-wrap:anywhere]"
                   data-slot="item-title"
                 >
-                  root@reach5.co
+                  Email
                 </div>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
                   data-slot="item-description"
                 >
-                  Email
+                  <span
+                    class="[overflow-wrap:anywhere]"
+                  >
+                    root@reach5.co
+                  </span>
                 </p>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
@@ -347,13 +359,17 @@ exports[`Snapshot client theme 1`] = `
                   class="flex items-center gap-2 text-sm leading-snug w-auto font-semibold text-foreground [overflow-wrap:anywhere]"
                   data-slot="item-title"
                 >
-                  33612345678
+                  Phone number
                 </div>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
                   data-slot="item-description"
                 >
-                  Phone number
+                  <span
+                    class="[overflow-wrap:anywhere]"
+                  >
+                    33612345678
+                  </span>
                 </p>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
@@ -557,13 +573,17 @@ exports[`Snapshot removal confirmation 1`] = `
                   class="flex items-center gap-2 text-sm leading-snug w-auto font-semibold text-foreground [overflow-wrap:anywhere]"
                   data-slot="item-title"
                 >
-                  root@reach5.co
+                  Email
                 </div>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
                   data-slot="item-description"
                 >
-                  Email
+                  <span
+                    class="[overflow-wrap:anywhere]"
+                  >
+                    root@reach5.co
+                  </span>
                 </p>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
@@ -772,13 +792,17 @@ exports[`Snapshot: with passkeys 1`] = `
                   class="flex items-center gap-2 text-sm leading-snug w-auto font-semibold text-foreground [overflow-wrap:anywhere]"
                   data-slot="item-title"
                 >
-                  root@reach5.co
+                  Email
                 </div>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
                   data-slot="item-description"
                 >
-                  Email
+                  <span
+                    class="[overflow-wrap:anywhere]"
+                  >
+                    root@reach5.co
+                  </span>
                 </p>
                 <p
                   class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"

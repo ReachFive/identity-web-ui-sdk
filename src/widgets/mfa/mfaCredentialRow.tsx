@@ -57,9 +57,11 @@ const CredentialSummary = ({
                 <Icon />
             </ListItemIcon>
             <ListItemContent
-                title={identifier}
+                title={i18n(labelKey)}
                 descriptions={[
-                    i18n(labelKey),
+                    <span key="identifier" className="[overflow-wrap:anywhere]">
+                        {identifier}
+                    </span>,
                     <CreatedOn key="createdOn" createdAt={credential.createdAt} />,
                 ]}
             />

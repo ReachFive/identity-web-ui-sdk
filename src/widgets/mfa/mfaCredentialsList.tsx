@@ -8,7 +8,7 @@ import { ListEmpty } from '@/components/list/listItem';
 import { ItemGroup } from '@/components/ui/item';
 import { useI18n } from '@/contexts/i18n';
 import { OnError, OnSuccess } from '@/types';
-import { credentialKey, isMfaCredential } from '@/widgets/mfa/credentials';
+import { credentialKey, mfaCredentialsOf } from '@/widgets/mfa/credentials';
 import { MfaCredentialRows, useMfaCredentialRemoval } from '@/widgets/mfa/mfaCredentialRows';
 import { PASSKEYS_ROW_KEY, PasskeysRow } from '@/widgets/mfa/passkeysRow';
 
@@ -38,7 +38,7 @@ export const MfaCredentialsList = ({
     onError,
 }: MfaCredentialsListProps) => {
     const i18n = useI18n();
-    const mfaCredentials = credentials.filter(isMfaCredential);
+    const mfaCredentials = mfaCredentialsOf(credentials);
     const passkeyCount = credentials.filter(MFA.isPasskeyCredential).length;
     const rowKeys = [
         ...mfaCredentials.map(credentialKey),
