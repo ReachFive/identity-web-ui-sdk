@@ -1689,6 +1689,27 @@ describe('DOM testing', () => {
             expect(labelEl).not.toHaveClass('sr-only');
         });
 
+        test('showLabels=true without any required field does not show the required fields legend', () => {
+            render(
+                <WidgetContext
+                    client={apiClient}
+                    config={defaultConfig}
+                    defaultMessages={defaultI18n}
+                >
+                    <Form
+                        fields={[{ key: 'friendly_name', label: 'deviceName' }]}
+                        showLabels
+                        handler={jest.fn<() => Promise<void>>().mockResolvedValue()}
+                    />
+                </WidgetContext>
+            );
+
+            expect(screen.getByText('deviceName', { selector: 'label' })).not.toHaveClass(
+                'sr-only'
+            );
+            expect(screen.queryByText('form.required.fields')).not.toBeInTheDocument();
+        });
+
         test('showLabels=false (default) hides labels visually', () => {
             render(
                 <WidgetContext
