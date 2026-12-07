@@ -238,13 +238,29 @@ describe('Factor choice screen', () => {
         ]);
     });
 
-    test('hides a group without rows', async () => {
+    test('without an enabled factor, shows "No second factor yet" under Enabled, above the factors to add', async () => {
         listMfaCredentials.mockResolvedValue(credentialsList());
         await renderWidget();
 
-        await addGroup();
+        const add = await addGroup();
+        expect(screen.getByText('mfa.factors.enabled')).toBeInTheDocument();
+        expect(screen.getByText('mfaList.empty')).toBeInTheDocument();
+        // not a list: there is no row in it
         expect(screen.queryByRole('list', { name: 'mfa.factors.enabled' })).not.toBeInTheDocument();
-        expect(screen.queryByText('mfa.factors.enabled')).not.toBeInTheDocument();
+        expect(
+            screen
+                .getByText('mfaList.empty')
+                .compareDocumentPosition(within(add).getAllByRole('button')[0])
+        ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+
+    test('without any factor to show or add, shows only "No second factor yet" under Enabled', async () => {
+        listMfaCredentials.mockResolvedValue(credentialsList());
+        await renderWidget({}, { mfaEmailEnabled: false, mfaSmsEnabled: false, webAuthn: false });
+
+        expect(await screen.findByText('mfaList.empty')).toBeInTheDocument();
+        expect(screen.getByText('mfa.factors.enabled')).toBeInTheDocument();
+        expect(screen.queryByText('mfa.factors.add')).not.toBeInTheDocument();
     });
 
     test('hides the "Add a factor" group when every factor is enabled', async () => {
@@ -368,6 +384,7 @@ describe('Removal', () => {
                 screen.queryByRole('list', { name: 'mfa.factors.enabled' })
             ).not.toBeInTheDocument()
         );
+        expect(screen.getByText('mfaList.empty')).toBeInTheDocument();
         const add = await addGroup();
         expect(within(add).getByRole('button', { name: 'Email' })).toBeInTheDocument();
         // The removed row was the first one: the first row of the screen takes the focus.
