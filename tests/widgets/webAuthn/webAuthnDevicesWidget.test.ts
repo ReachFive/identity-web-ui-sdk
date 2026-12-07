@@ -273,6 +273,25 @@ describe('DOM testing', () => {
             expect(screen.getByTestId('device-name')).toHaveTextContent('first');
         });
 
+        test('without a name, numbers the platform name when a device already has it', async () => {
+            // the API refuses a name already given to another device, before the browser prompt
+            jest.spyOn(window.navigator, 'platform', 'get').mockReturnValue('MacIntel');
+            const user = userEvent.setup();
+            listWebAuthnDevices.mockResolvedValue([device('MacIntel'), device('MacIntel (2)')]);
+            addNewWebAuthnDevice.mockResolvedValue();
+
+            await generateComponent({});
+            await user.click(screen.getByRole('button', { name: 'add' }));
+
+            await waitFor(() =>
+                expect(addNewWebAuthnDevice).toBeCalledWith(accessToken, 'MacIntel (3)')
+            );
+            expect(onSuccess).toBeCalledWith({
+                name: 'webauthn_credential_created',
+                friendlyName: 'MacIntel (3)',
+            });
+        });
+
         test('add new device api failure', async () => {
             const user = userEvent.setup();
 
