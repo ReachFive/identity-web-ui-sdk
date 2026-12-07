@@ -462,6 +462,7 @@ describe('Passkey enrollment', () => {
 
     test('creates a passkey without a device name, named after the platform as Core does', async () => {
         jest.spyOn(window.navigator, 'platform', 'get').mockReturnValue('MacIntel');
+        listWebAuthnDevices.mockResolvedValue([]);
         addNewWebAuthnDevice.mockResolvedValue(undefined as never);
         const user = await openPasskeyScreen();
 
@@ -469,12 +470,60 @@ describe('Passkey enrollment', () => {
         await user.click(screen.getByRole('button', { name: 'mfa.passkey.create' }));
 
         await waitFor(() => expect(addNewWebAuthnDevice).toHaveBeenCalledTimes(1));
-        expect(addNewWebAuthnDevice.mock.calls[0][1] || undefined).toBeUndefined();
+        expect(addNewWebAuthnDevice).toHaveBeenCalledWith('azerty', 'MacIntel');
         expect(screen.queryByText('validation.required')).not.toBeInTheDocument();
         expect(
             await screen.findByRole('heading', { name: 'mfa.factorAdded.passkey' })
         ).toBeInTheDocument();
         expect(screen.getByText('You can now use MacIntel')).toBeInTheDocument();
+    });
+
+    test('without a device name, numbers the platform name when a passkey already has it', async () => {
+        // the API refuses a name already given to another passkey, before the browser prompt
+        jest.spyOn(window.navigator, 'platform', 'get').mockReturnValue('MacIntel');
+        listWebAuthnDevices.mockResolvedValue([
+            { id: 'a', friendlyName: 'MacIntel' },
+            { id: 'b', friendlyName: 'MacIntel (2)' },
+            { id: 'c', friendlyName: 'iPhone de Marie' },
+        ]);
+        addNewWebAuthnDevice.mockResolvedValue(undefined as never);
+        const user = await openPasskeyScreen();
+
+        await user.click(screen.getByRole('button', { name: 'mfa.passkey.create' }));
+
+        await waitFor(() =>
+            expect(addNewWebAuthnDevice).toHaveBeenCalledWith('azerty', 'MacIntel (3)')
+        );
+        expect(await screen.findByText('You can now use MacIntel (3)')).toBeInTheDocument();
+    });
+
+    test('keeps a typed device name as it is, without reading the passkeys', async () => {
+        addNewWebAuthnDevice.mockResolvedValue(undefined as never);
+        const user = await openPasskeyScreen();
+
+        await user.type(screen.getByLabelText('mfa.passkey.deviceName'), 'MacIntel');
+        await user.click(screen.getByRole('button', { name: 'mfa.passkey.create' }));
+
+        await waitFor(() =>
+            expect(addNewWebAuthnDevice).toHaveBeenCalledWith('azerty', 'MacIntel')
+        );
+        expect(listWebAuthnDevices).not.toHaveBeenCalled();
+    });
+
+    test('reports a failed read of the passkeys and creates nothing', async () => {
+        const error: AppError = {
+            errorId: '1',
+            error: 'unexpected_error',
+            errorDescription: 'Devices unavailable',
+        };
+        listWebAuthnDevices.mockRejectedValue(error);
+        const user = await openPasskeyScreen();
+
+        await user.click(screen.getByRole('button', { name: 'mfa.passkey.create' }));
+
+        expect(await screen.findByText('Devices unavailable')).toBeInTheDocument();
+        expect(addNewWebAuthnDevice).not.toHaveBeenCalled();
+        expect(screen.getByText('mfa.passkey')).toBeInTheDocument();
     });
 
     test('stays on the screen and reports a refused creation', async () => {
