@@ -12,7 +12,8 @@ import { widgetErrorMessage } from '@/helpers/errors';
 import { challengeOf, StepUpCodeView } from '@/widgets/stepUp/codeView';
 import { StepUpFactorRow } from '@/widgets/stepUp/factorRow';
 import { stepUpFactors, type CodeFactor } from '@/widgets/stepUp/factors';
-import { useStepUpToken } from '@/widgets/stepUp/stepUpToken';
+import { isStepUpTokenRefused, useStepUpToken } from '@/widgets/stepUp/stepUpToken';
+import { StepUpTokenRefusedView } from '@/widgets/stepUp/tokenRefusedView';
 
 import type { OnError, OnSuccess } from '@/types';
 
@@ -28,6 +29,11 @@ export interface StepUpFlowProps {
     amr: string[];
     auth?: AuthOptions;
     allowTrustDevice?: boolean;
+    /**
+     * Leaves the step-up for the login, when the API refuses the token and `renewToken` cannot
+     * replace it. Without it, the refusal shows as any other error.
+     */
+    onRestart?: () => void;
     onSuccess: OnSuccess;
     onError: OnError;
 }
@@ -54,6 +60,7 @@ export function StepUpFlow({
     amr,
     auth,
     allowTrustDevice,
+    onRestart,
     onSuccess,
     onError,
 }: StepUpFlowProps) {
@@ -68,6 +75,12 @@ export function StepUpFlow({
     const [sending, setSending] = useState<CodeFactor | null>(null);
     // the last failure, shown until the next attempt
     const [error, setError] = useState<unknown>(null);
+    // once refused, the token cannot be used any more: only the login gives a new one
+    const [tokenRefused, setTokenRefused] = useState(false);
+    const reportError: OnError = failure => {
+        onError(failure);
+        if (onRestart && isStepUpTokenRefused(failure)) setTokenRefused(true);
+    };
     const titleId = useId();
     const rowRefs = {
         email: useRef<HTMLButtonElement>(null),
@@ -84,7 +97,7 @@ export function StepUpFlow({
             return true;
         } catch (failure) {
             setError(failure);
-            onError(failure);
+            reportError(failure);
             return false;
         } finally {
             setSending(null);
@@ -106,6 +119,7 @@ export function StepUpFlow({
     }, []);
 
     const renderView = () => {
+        if (tokenRefused && onRestart) return <StepUpTokenRefusedView onRestart={onRestart} />;
         if (view === 'code') {
             return challenge ? (
                 <StepUpCodeView
@@ -115,7 +129,7 @@ export function StepUpFlow({
                     allowTrustDevice={allowTrustDevice}
                     onBack={onlyFactor ? undefined : back}
                     onSuccess={onSuccess}
-                    onError={onError}
+                    onError={reportError}
                 />
             ) : null;
         }
