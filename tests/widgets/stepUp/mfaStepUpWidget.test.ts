@@ -214,6 +214,30 @@ describe('showStepUp', () => {
         expect(onError).not.toHaveBeenCalled();
     });
 
+    test('shows a failed token renewal, and tries to renew again on the next attempt', async () => {
+        const failure = new Error('renewal refused');
+        getMfaStepUpToken
+            .mockResolvedValueOnce({ amr: ['email', 'sms'], token: 'tkn' })
+            .mockRejectedValueOnce(failure)
+            .mockResolvedValueOnce({ amr: ['email', 'sms'], token: 'tkn-2' });
+        const user = userEvent.setup();
+
+        await show({}, { stepUpTokenMaxUses: 1 });
+
+        await user.click(await screen.findByRole('button', { name: 'mfaList.email' }));
+        await user.click(await screen.findByRole('button', { name: 'mfaList.back' }));
+        await user.click(await screen.findByRole('button', { name: 'mfaList.phoneNumber' }));
+
+        expect(await screen.findByRole('alert')).toHaveTextContent('renewal refused');
+        expect(onError).toHaveBeenCalledWith(failure);
+        expect(startPasswordless).toHaveBeenCalledTimes(1);
+
+        await user.click(screen.getByRole('button', { name: 'mfaList.phoneNumber' }));
+
+        await screen.findByRole('heading', { name: 'mfa.code.title' });
+        expect(startPasswordless).toHaveBeenLastCalledWith({ authType: 'sms', stepUp: 'tkn-2' });
+    });
+
     test('a resent code counts as a use of the token', async () => {
         getMfaStepUpToken
             .mockResolvedValueOnce({ amr: ['email', 'sms'], token: 'tkn' })
