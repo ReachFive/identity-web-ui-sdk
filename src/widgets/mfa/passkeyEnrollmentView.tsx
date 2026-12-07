@@ -14,12 +14,16 @@ type PasskeyEnrollmentViewProps = Pick<
 >;
 
 interface PasskeyFormData {
-    friendlyName: string;
+    friendlyName?: string;
 }
 
+/** The name Core gives a passkey registered without one, or with an empty one. */
+const defaultPasskeyName = (friendlyName?: string): string =>
+    friendlyName === undefined || friendlyName === '' ? window.navigator.platform : friendlyName;
+
 /**
- * Passkey enrollment screen. If the browser refuses to create the passkey, the form shows the
- * error and the screen stays open.
+ * Passkey enrollment screen. The device name is optional, as in showWebAuthnDevices. If the
+ * browser refuses to create the passkey, the form shows the error and the screen stays open.
  */
 export function PasskeyEnrollmentView({
     accessToken,
@@ -33,9 +37,9 @@ export function PasskeyEnrollmentView({
     const addition = useAddWebAuthnDevice({ accessToken, onSuccess, onError });
 
     const enroll = async ({ friendlyName }: PasskeyFormData) => {
-        await addition.mutateAsync(friendlyName);
+        await addition.mutateAsync(friendlyName ?? '');
         await invalidateCredentials();
-        onEnrolled({ factor: 'passkey', friendlyName }, 'done');
+        onEnrolled({ factor: 'passkey', friendlyName: defaultPasskeyName(friendlyName) }, 'done');
     };
 
     return (
@@ -46,7 +50,7 @@ export function PasskeyEnrollmentView({
                 onBack={onBack}
             />
             <Form
-                fields={[{ key: 'friendly_name', label: 'mfa.passkey.deviceName', required: true }]}
+                fields={[{ key: 'friendly_name', label: 'mfa.passkey.deviceName' }]}
                 submitLabel="mfa.passkey.create"
                 showLabels
                 handler={enroll}
