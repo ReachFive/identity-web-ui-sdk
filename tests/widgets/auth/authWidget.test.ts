@@ -18,7 +18,7 @@ import { randomString } from '../../../src/helpers/random';
 import { type Provider, providers, type ProviderId } from '../../../src/providers/providers';
 import authWidget from '../../../src/widgets/auth/authWidget';
 
-import type { Config } from '../../../src/types';
+import type { Config, OnError } from '../../../src/types';
 
 const customProvider: Provider = {
     key: 'my-idp',
@@ -443,6 +443,8 @@ describe('DOM testing', () => {
 
     const signup = jest.fn<Client['signup']>().mockResolvedValue({} as AuthResult);
 
+    const startPasswordless = jest.fn<Client['startPasswordless']>();
+
     beforeEach(() => {
         getPasswordStrength.mockClear();
         loginWithPassword.mockClear();
@@ -451,6 +453,7 @@ describe('DOM testing', () => {
         updatePassword.mockClear();
         signupWithWebAuthn.mockClear();
         signup.mockClear();
+        startPasswordless.mockReset();
     });
 
     const generateComponent = async (
@@ -465,6 +468,7 @@ describe('DOM testing', () => {
             requestPasswordReset,
             signup,
             signupWithWebAuthn,
+            startPasswordless,
             updatePassword,
         };
         const result = await authWidget(options, {
@@ -518,6 +522,74 @@ describe('DOM testing', () => {
             ).toBeInTheDocument();
             expect(screen.getByText('mfaList.email')).toBeInTheDocument();
             expect(screen.getByText('mfaList.phoneNumber')).toBeInTheDocument();
+        });
+
+        describe('when the API refuses the step-up token', () => {
+            // showAuth cannot request a new token: it comes from the password login
+            const refusal = (errorMessageKey: string) => ({
+                errorId: '1',
+                error: 'invalid_request',
+                errorDescription: 'Invalid token',
+                errorUserMsg: 'Invalid token',
+                errorMessageKey,
+            });
+
+            const openStepUp = async () => {
+                const user = userEvent.setup();
+                loginWithPassword.mockResolvedValueOnce({
+                    stepUpToken: 'tkn',
+                    amr: ['email', 'sms'],
+                } as AuthResult);
+                await generateComponent({ onError });
+                await user.type(
+                    screen.getByRole('textbox', { name: 'identifier' }),
+                    'alice@reach5.co'
+                );
+                await user.type(screen.getByLabelText('password'), 'Wond3rFu11_Pa55w0rD*$');
+                await user.click(screen.getByRole('button', { name: 'login.submitLabel' }));
+                await screen.findByRole('heading', { name: 'mfa.stepUp.title' });
+                return user;
+            };
+
+            const onError = jest.fn<OnError>();
+            beforeEach(() => {
+                onError.mockReset();
+            });
+
+            test.each([
+                'error.authn.mfa.stepup.invalidToken',
+                'error.authn.mfa.stepup.expiredToken',
+            ])('%s: says the session expired and offers to sign in again', async key => {
+                const error = refusal(key);
+                startPasswordless.mockRejectedValue(error);
+                const user = await openStepUp();
+
+                await user.click(screen.getByRole('button', { name: 'mfaList.email' }));
+
+                expect(await screen.findByText('mfa.stepUp.expired')).toBeInTheDocument();
+                expect(screen.queryByText('Invalid token')).not.toBeInTheDocument();
+                expect(onError).toHaveBeenCalledWith(error);
+
+                await user.click(screen.getByRole('button', { name: 'mfa.stepUp.signInAgain' }));
+
+                expect(
+                    await screen.findByRole('button', { name: 'login.submitLabel' })
+                ).toBeInTheDocument();
+            });
+
+            test('keeps showing any other error on the step-up screen', async () => {
+                startPasswordless.mockRejectedValue({
+                    errorId: '1',
+                    error: 'unexpected_error',
+                    errorDescription: 'Sending failed',
+                });
+                const user = await openStepUp();
+
+                await user.click(screen.getByRole('button', { name: 'mfaList.email' }));
+
+                expect(await screen.findByText('Sending failed')).toBeInTheDocument();
+                expect(screen.queryByText('mfa.stepUp.expired')).not.toBeInTheDocument();
+            });
         });
 
         // the identifier field already reads an email, a phone number or a custom identifier (see

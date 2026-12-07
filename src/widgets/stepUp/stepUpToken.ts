@@ -1,6 +1,7 @@
 import { useCallback, useRef } from 'react';
 
 import { useConfig } from '@/contexts/config';
+import { isAppError } from '@/helpers/errors';
 
 /** The default of `step-up-token.max_trials`, when the remote settings do not tell. */
 export const DEFAULT_STEP_UP_TOKEN_MAX_USES = 3;
@@ -30,3 +31,17 @@ export function useStepUpToken(token: string, renew?: () => Promise<string>): Ta
         return current.current.token;
     }, [maxUses]);
 }
+
+const REFUSED_TOKEN_KEYS = new Set([
+    'error.authn.mfa.stepup.invalidToken',
+    'error.authn.mfa.stepup.expiredToken',
+]);
+
+/**
+ * The API refuses the step-up token: it was used the number of times allowed, has expired, or
+ * cannot be read. Only a new token lets the user go on.
+ */
+export const isStepUpTokenRefused = (error: unknown): boolean =>
+    isAppError(error) &&
+    error.errorMessageKey !== undefined &&
+    REFUSED_TOKEN_KEYS.has(error.errorMessageKey);
