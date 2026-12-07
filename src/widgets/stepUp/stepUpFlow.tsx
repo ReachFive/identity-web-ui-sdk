@@ -12,12 +12,18 @@ import { widgetErrorMessage } from '@/helpers/errors';
 import { challengeOf, StepUpCodeView } from '@/widgets/stepUp/codeView';
 import { StepUpFactorRow } from '@/widgets/stepUp/factorRow';
 import { stepUpFactors, type CodeFactor } from '@/widgets/stepUp/factors';
+import { useStepUpToken } from '@/widgets/stepUp/stepUpToken';
 
 import type { OnError, OnSuccess } from '@/types';
 
 export interface StepUpFlowProps {
     /** The step-up token every code is sent with. */
     token: string;
+    /**
+     * Requests a new step-up token, used once the current one has reached the number of uses the
+     * API allows. Without it, the flow keeps the first token.
+     */
+    renewToken?: () => Promise<string>;
     /** The factors the token accepts. */
     amr: string[];
     auth?: AuthOptions;
@@ -44,6 +50,7 @@ interface Challenge {
 /** The step-up screens: the choice of a factor, then the code sent to it. */
 export function StepUpFlow({
     token,
+    renewToken,
     amr,
     auth,
     allowTrustDevice,
@@ -52,6 +59,7 @@ export function StepUpFlow({
 }: StepUpFlowProps) {
     const client = useReachfive();
     const i18n = useI18n();
+    const takeToken = useStepUpToken(token, renewToken);
     const { codeFactors } = stepUpFactors(amr);
     // a single factor needs no choice: its code is sent at once
     const onlyFactor = codeFactors.length === 1 ? codeFactors[0] : undefined;
@@ -70,7 +78,8 @@ export function StepUpFlow({
         setSending(authType);
         setError(null);
         try {
-            const response = await client.startPasswordless({ authType, stepUp: token });
+            const stepUp = await takeToken();
+            const response = await client.startPasswordless({ authType, stepUp });
             setChallenge({ authType, challengeId: challengeOf(response) });
             return true;
         } catch (failure) {
@@ -101,7 +110,7 @@ export function StepUpFlow({
             return challenge ? (
                 <StepUpCodeView
                     {...challenge}
-                    token={token}
+                    takeToken={takeToken}
                     auth={auth}
                     allowTrustDevice={allowTrustDevice}
                     onBack={onlyFactor ? undefined : back}

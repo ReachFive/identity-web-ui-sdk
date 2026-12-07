@@ -157,6 +157,83 @@ describe('showStepUp', () => {
         consoleError.mockRestore();
     });
 
+    test('without any second factor, shows the title and "No second factor yet" instead of the API error', async () => {
+        // the API refuses the step-up of a user without any registered credential
+        const error = {
+            errorId: '1',
+            error: 'interaction_required',
+            errorDescription: 'User has no registered credentials',
+            errorUserMsg: 'This action is unavailable',
+            errorMessageKey: 'error.authn.mfa.stepup.unavailable',
+        };
+        getMfaStepUpToken.mockRejectedValue(error);
+
+        await show({}, {}, { strict: true });
+
+        expect(
+            await screen.findByRole('heading', { name: 'mfa.stepUp.title' })
+        ).toBeInTheDocument();
+        expect(screen.getByText('mfaList.empty')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        expect(screen.queryByText('This action is unavailable')).not.toBeInTheDocument();
+        expect(onError).toHaveBeenCalledTimes(1);
+        expect(onError).toHaveBeenCalledWith(error);
+    });
+
+    test('requests a new step-up token once the current one is used up, instead of failing', async () => {
+        getMfaStepUpToken
+            .mockResolvedValueOnce({ amr: ['email', 'sms'], token: 'tkn' })
+            .mockResolvedValueOnce({ amr: ['email', 'sms'], token: 'tkn-2' });
+        const user = userEvent.setup();
+
+        await show({ accessToken: 'at', action: 'act' }, { stepUpTokenMaxUses: 2 });
+
+        // two sends use the first token up
+        await user.click(await screen.findByRole('button', { name: 'mfaList.email' }));
+        await user.click(await screen.findByRole('button', { name: 'mfaList.back' }));
+        await user.click(await screen.findByRole('button', { name: 'mfaList.phoneNumber' }));
+        await user.click(await screen.findByRole('button', { name: 'mfaList.back' }));
+        expect(startPasswordless).toHaveBeenNthCalledWith(1, { authType: 'email', stepUp: 'tkn' });
+        expect(startPasswordless).toHaveBeenNthCalledWith(2, { authType: 'sms', stepUp: 'tkn' });
+        expect(getMfaStepUpToken).toHaveBeenCalledTimes(1);
+
+        // the third one is sent with a new token, requested as the first one was
+        await user.click(await screen.findByRole('button', { name: 'mfaList.email' }));
+
+        await screen.findByRole('heading', { name: 'mfa.code.title' });
+        expect(getMfaStepUpToken).toHaveBeenCalledTimes(2);
+        expect(getMfaStepUpToken).toHaveBeenLastCalledWith({
+            options: auth,
+            accessToken: 'at',
+            action: 'act',
+        });
+        expect(startPasswordless).toHaveBeenNthCalledWith(3, {
+            authType: 'email',
+            stepUp: 'tkn-2',
+        });
+        expect(onError).not.toHaveBeenCalled();
+    });
+
+    test('a resent code counts as a use of the token', async () => {
+        getMfaStepUpToken
+            .mockResolvedValueOnce({ amr: ['email', 'sms'], token: 'tkn' })
+            .mockResolvedValueOnce({ amr: ['email', 'sms'], token: 'tkn-2' });
+        const user = userEvent.setup();
+
+        await show({}, { stepUpTokenMaxUses: 2 });
+
+        await user.click(await screen.findByRole('button', { name: 'mfaList.email' }));
+        await user.click(
+            await screen.findByRole('button', { name: 'verificationCode.resend.count' })
+        );
+        await waitFor(() => expect(startPasswordless).toHaveBeenCalledTimes(2));
+        await user.click(screen.getByRole('button', { name: 'mfaList.back' }));
+        await user.click(await screen.findByRole('button', { name: 'mfaList.phoneNumber' }));
+
+        await screen.findByRole('heading', { name: 'mfa.code.title' });
+        expect(startPasswordless).toHaveBeenLastCalledWith({ authType: 'sms', stepUp: 'tkn-2' });
+    });
+
     test('sends the code of a single factor, then resends it up to the tenant limit', async () => {
         const user = userEvent.setup();
 
