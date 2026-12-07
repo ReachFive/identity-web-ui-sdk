@@ -9,7 +9,7 @@ export function StepUpNoFactorView() {
     return (
         <div className="space-y-4">
             <ViewHeader title={i18n('mfa.stepUp.title')} />
-            <p className="text-muted-foreground">{i18n('mfaList.empty')}</p>
+            <p className="text-center text-muted-foreground">{i18n('mfaList.empty')}</p>
         </div>
     );
 }
