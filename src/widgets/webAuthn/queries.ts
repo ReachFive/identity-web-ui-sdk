@@ -2,6 +2,7 @@ import { useMutation, useSuspenseQuery, type QueryKey } from '@tanstack/react-qu
 
 import { useInvalidateQueries } from '@/components/widget/useInvalidateQueries';
 import { useReachfive } from '@/contexts/reachfive';
+import { passkeyRegistrationError } from '@/widgets/webAuthn/registrationError';
 
 import type { OnError, OnSuccess } from '@/types';
 
@@ -54,7 +55,10 @@ export const useRemoveWebAuthnDevice = ({
     });
 };
 
-/** Registers a new device, then refetches the list. Errors are left to the caller. */
+/**
+ * Registers a new device, then refetches the list. Errors are left to the caller, a passkey the
+ * password manager already holds as an API-shaped error (see `passkeyRegistrationError`).
+ */
 export const useAddWebAuthnDevice = ({
     accessToken,
     onSuccess,
@@ -65,7 +69,9 @@ export const useAddWebAuthnDevice = ({
 
     return useMutation({
         mutationFn: (friendlyName: string) =>
-            client.addNewWebAuthnDevice(accessToken, friendlyName),
+            client.addNewWebAuthnDevice(accessToken, friendlyName).catch((error: unknown) => {
+                throw passkeyRegistrationError(error);
+            }),
         onSuccess: (_, friendlyName) => {
             onSuccess({ name: 'webauthn_credential_created', friendlyName });
             return invalidateDevices();

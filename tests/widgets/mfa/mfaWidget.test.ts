@@ -510,6 +510,22 @@ describe('Passkey enrollment', () => {
         expect(listWebAuthnDevices).not.toHaveBeenCalled();
     });
 
+    test('says so when the chosen password manager already holds a passkey of the account', async () => {
+        const refusal = new DOMException('Already registered', 'InvalidStateError');
+        addNewWebAuthnDevice.mockRejectedValue(refusal);
+        const user = await openPasskeyScreen();
+
+        await user.type(screen.getByLabelText('mfa.passkey.deviceName'), 'iPhone de Marie');
+        await user.click(screen.getByRole('button', { name: 'mfa.passkey.create' }));
+
+        expect(
+            await screen.findByText(/already holds a passkey for this account/)
+        ).toBeInTheDocument();
+        expect(onError).toHaveBeenCalledWith(expect.objectContaining({ cause: refusal }));
+        expect(screen.getByText('mfa.passkey')).toBeInTheDocument();
+        expect(successEvents('webauthn_credential_created')).toHaveLength(0);
+    });
+
     test('reports a failed read of the passkeys and creates nothing', async () => {
         const error: AppError = {
             errorId: '1',
