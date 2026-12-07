@@ -5,6 +5,7 @@ import { ViewHeader } from '@/components/widget/viewHeader';
 import { useI18n } from '@/contexts/i18n';
 import { useReachfive } from '@/contexts/reachfive';
 import { useInvalidateMfaCredentials } from '@/widgets/mfa/queries';
+import { passkeyName } from '@/widgets/webAuthn/passkeyName';
 import { useAddWebAuthnDevice } from '@/widgets/webAuthn/queries';
 
 import type { EnrollmentViewProps } from '@/widgets/mfa/mfaWidget';
@@ -19,20 +20,8 @@ interface PasskeyFormData {
 }
 
 /**
- * The first name not given to another passkey: the platform name, as Core uses, then
- * "MacIntel (2)", "MacIntel (3)"… The API refuses a name already taken, before the browser prompt.
- */
-const freePasskeyName = (base: string, taken: readonly string[]): string => {
-    const names = new Set(taken);
-    let name = base;
-    for (let n = 2; names.has(name); n++) name = `${base} (${n})`;
-    return name;
-};
-
-/**
- * Passkey enrollment screen. The device name is optional: left empty, the passkey is named after
- * the platform, numbered if another passkey already has that name. If the browser refuses to
- * create the passkey, the form shows the error and the screen stays open.
+ * Passkey enrollment screen. The device name is optional, see `passkeyName`. If the browser
+ * refuses to create the passkey, the form shows the error and the screen stays open.
  */
 export function PasskeyEnrollmentView({
     accessToken,
@@ -46,12 +35,12 @@ export function PasskeyEnrollmentView({
     const invalidateCredentials = useInvalidateMfaCredentials(onError);
     const addition = useAddWebAuthnDevice({ accessToken, onSuccess, onError });
 
-    // read on submit, so a passkey added elsewhere since the screen opened is counted
+    // the passkeys are read on submit, and only for an empty name
     const nameOf = async (typed?: string): Promise<string> => {
         if (typed !== undefined && typed !== '') return typed;
         const devices = await client.listWebAuthnDevices(accessToken);
-        return freePasskeyName(
-            window.navigator.platform,
+        return passkeyName(
+            typed,
             devices.map(device => device.friendlyName)
         );
     };
