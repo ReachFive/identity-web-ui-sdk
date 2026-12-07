@@ -312,6 +312,32 @@ describe('DOM testing', () => {
             expect(onError).toBeCalledWith('Unexpected error');
         });
 
+        test('says so when the chosen password manager already holds a passkey of the account', async () => {
+            // thrown by the browser for a credential of `excludeCredentials`: the API is not reached
+            const refusal = new DOMException(
+                'The user attempted to register an authenticator that contains one of the credentials already registered with the relying party.',
+                'InvalidStateError'
+            );
+            const user = userEvent.setup();
+            listWebAuthnDevices.mockResolvedValue([device('MacIntel')]);
+            addNewWebAuthnDevice.mockRejectedValue(refusal);
+
+            await generateComponent({});
+            await user.click(screen.getByRole('button', { name: 'add' }));
+
+            expect(
+                await screen.findByText(/already holds a passkey for this account/)
+            ).toBeInTheDocument();
+            expect(onError).toBeCalledTimes(1);
+            expect(onError).toBeCalledWith(
+                expect.objectContaining({
+                    errorMessageKey: 'webauthn.registration.alreadyRegistered',
+                    cause: refusal,
+                })
+            );
+            expect(onSuccess).not.toBeCalled();
+        });
+
         test('remove device api failure', async () => {
             const user = userEvent.setup();
 
