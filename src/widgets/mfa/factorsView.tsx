@@ -24,10 +24,12 @@ export interface FactorRowRefs {
 
 interface FactorGroupProps {
     title: string;
-    children: ReactNode;
+    /** Shown in place of the list when the group has no row. */
+    empty?: ReactNode;
+    children?: ReactNode;
 }
 
-const FactorGroup = ({ title, children }: FactorGroupProps) => {
+const FactorGroup = ({ title, empty, children }: FactorGroupProps) => {
     const headingId = useId();
 
     return (
@@ -38,9 +40,11 @@ const FactorGroup = ({ title, children }: FactorGroupProps) => {
             >
                 {title}
             </div>
-            <ItemGroup aria-labelledby={headingId} className="gap-2">
-                {children}
-            </ItemGroup>
+            {empty ?? (
+                <ItemGroup aria-labelledby={headingId} className="gap-2">
+                    {children}
+                </ItemGroup>
+            )}
         </div>
     );
 };
@@ -61,7 +65,8 @@ interface FactorsViewProps {
 }
 
 /**
- * Choice screen: the enabled factors, then the ones the user can add. An empty group is hidden.
+ * Choice screen: the enabled factors, then the ones the user can add. Without an enabled factor,
+ * "Enabled" shows an empty state; without a factor to add, "Add a factor" is hidden.
  */
 export function FactorsView({
     accessToken,
@@ -105,7 +110,7 @@ export function FactorsView({
             >
                 {i18n('mfa.manageFactors.title')}
             </Heading>
-            {hasEnabled && (
+            {hasEnabled ? (
                 <FactorGroup title={i18n('mfa.factors.enabled')}>
                     <MfaCredentialRows
                         credentials={enabled}
@@ -123,6 +128,17 @@ export function FactorsView({
                         />
                     )}
                 </FactorGroup>
+            ) : (
+                <FactorGroup
+                    title={i18n('mfa.factors.enabled')}
+                    empty={
+                        <ListEmpty
+                            ref={focus.emptyStateRef}
+                            icon={<Shield />}
+                            title={i18n('mfaList.empty')}
+                        />
+                    }
+                />
             )}
             {addable.length > 0 && (
                 <FactorGroup title={i18n('mfa.factors.add')}>
@@ -136,13 +152,6 @@ export function FactorsView({
                         />
                     ))}
                 </FactorGroup>
-            )}
-            {!hasEnabled && addable.length === 0 && (
-                <ListEmpty
-                    ref={focus.emptyStateRef}
-                    icon={<Shield />}
-                    title={i18n('mfaList.empty')}
-                />
             )}
         </div>
     );
