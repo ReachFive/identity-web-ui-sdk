@@ -9,12 +9,13 @@ import { useI18n } from '@/contexts/i18n';
 import { noop } from '@/helpers/utils';
 
 import { DeviceItem } from './deviceItem';
+import { passkeyName } from './passkeyName';
 import { useAddWebAuthnDevice, useRemoveWebAuthnDevice, useWebAuthnDevices } from './queries';
 
 import type { OnError, OnSuccess } from '@/types';
 
 type DeviceInputFormData = {
-    friendlyName: string;
+    friendlyName?: string;
 };
 
 interface DevicesListProps {
@@ -109,7 +110,12 @@ export function WebAuthnDevices({
                 resetAfterSuccess
                 showLabels={showLabels}
                 handler={({ friendlyName }: DeviceInputFormData) =>
-                    addition.mutateAsync(friendlyName)
+                    addition.mutateAsync(
+                        passkeyName(
+                            friendlyName,
+                            devices.map(device => device.friendlyName)
+                        )
+                    )
                 }
                 onError={onError}
             />
