@@ -86,13 +86,17 @@ exports[`Snapshots the choice screen 1`] = `
                     class="flex items-center gap-2 text-sm leading-snug w-auto font-semibold text-foreground [overflow-wrap:anywhere]"
                     data-slot="item-title"
                   >
-                    root@reach5.co
+                    Email
                   </div>
                   <p
                     class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"
                     data-slot="item-description"
                   >
-                    Email
+                    <span
+                      class="[overflow-wrap:anywhere]"
+                    >
+                      root@reach5.co
+                    </span>
                   </p>
                   <p
                     class="m-0 text-muted-foreground line-clamp-2 text-balance text-sm font-normal leading-normal [&>a:hover]:text-primary [&>a]:underline [&>a]:underline-offset-4"

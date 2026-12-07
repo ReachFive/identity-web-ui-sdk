@@ -1,6 +1,6 @@
 import { MFA } from '@reachfive/identity-core';
 
-import { isMfaCredential, type MfaCredential } from '@/widgets/mfa/credentials';
+import { mfaCredentialsOf, type MfaCredential } from '@/widgets/mfa/credentials';
 
 import type { Config } from '@/types';
 
@@ -23,10 +23,10 @@ export interface FactorChoices {
 
 export type CredentialGroups = Pick<FactorChoices, 'enabled' | 'passkeyCount'>;
 
-/** One row per MFA credential; passkeys are only counted. */
+/** One row per MFA credential, email first; passkeys are only counted. */
 export function groupCredentials(credentials: MFA.Credential[]): CredentialGroups {
     return {
-        enabled: credentials.filter(isMfaCredential),
+        enabled: mfaCredentialsOf(credentials),
         passkeyCount: credentials.filter(MFA.isPasskeyCredential).length,
     };
 }

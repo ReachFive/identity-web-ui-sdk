@@ -189,6 +189,24 @@ describe('01.13.03.01 - Active MFA factors are listed, passkeys grouped in a sin
         expect(within(rows[2]).getByText('Passkeys')).toBeInTheDocument();
     });
 
+    test('the email row comes before the phone number row, whatever the API order', async () => {
+        listMfaCredentials.mockResolvedValue(credentialsList(phoneCredential, emailCredential));
+        await renderWidget();
+
+        await screen.findByText('root@reach5.co');
+        const rows = screen.getAllByRole('listitem');
+        expect(within(rows[0]).getByText('root@reach5.co')).toBeInTheDocument();
+        expect(within(rows[1]).getByText('33612345678')).toBeInTheDocument();
+    });
+
+    test('a row reads the factor type, then the identifier, then the creation date', async () => {
+        listMfaCredentials.mockResolvedValue(credentialsList(emailCredential));
+        await renderWidget();
+
+        const row = await screen.findByRole('listitem');
+        expect(row).toHaveTextContent(/^Email\s*root@reach5\.co\s*Created on 21\/09\/2022$/);
+    });
+
     test('the email row shows the address, the "Email" label and the creation date', async () => {
         listMfaCredentials.mockResolvedValue(credentialsList(emailCredential));
         await renderWidget();
