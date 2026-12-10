@@ -34,10 +34,6 @@ export type RecursivePartial<T> = {
  */
 export type Optional<T, K extends keyof T> = Pick<Partial<T>, K> & Omit<T, K>;
 
-export type RequiredProperty<T, K extends keyof T> = T & {
-    [P in K]-?: T[P];
-};
-
 type ConsentsVersions = { consentsVersions: Record<string, ConsentVersions> };
 
 type CustomFields = {
@@ -46,8 +42,11 @@ type CustomFields = {
 };
 
 /**
- * Extends the core remote settings with fields not yet released in `@reachfive/identity-core`,
- * and narrows `customProviders` to the provider shape the widgets read.
+ * Extends the core remote settings with fields not yet released in `@reachfive/identity-core`.
+ *
+ * `customProviders` replaces Core's declaration: Core 1.43.0 requires every provider field, but
+ * the API omits the `btn*` colors when unset and never sends `buttonLabel`.
+ * TODO(CA-7261): remove once Core types them as the API sends them.
  */
 export type RemoteSettings = Omit<CoreRemoteSettings, 'customProviders'> & {
     customProviders?: Record<string, Provider>;
@@ -57,6 +56,10 @@ export type RemoteSettings = Omit<CoreRemoteSettings, 'customProviders'> & {
     verificationCodeMaxTrials?: number;
     /** The codes a single step-up token can send, the first one included. */
     stepUpTokenMaxUses?: number;
+    /** The days a trusted device stays trusted. */
+    trustedDeviceLifetime?: number;
+    /** Whether a passkey can be used as a second factor. */
+    mfaWebauthnEnabled?: boolean;
 };
 
 export type Config = CoreConfig & RemoteSettings & ConsentsVersions & CustomFields;
