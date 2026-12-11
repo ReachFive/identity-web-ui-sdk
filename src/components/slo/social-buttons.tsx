@@ -28,8 +28,8 @@ export type SocialButtonsProps = {
 const SocialButtons = ({
     auth,
     className,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
     providers,
     ...props
 }: SocialButtonsProps & React.HTMLAttributes<HTMLDivElement>) => {

@@ -26,7 +26,6 @@ import StepUpView from '@/widgets/auth/views/stepUpViewComponent';
 
 import type { InitialScreen } from '@/../constants.ts';
 import type { PropsWithSession } from '@/contexts/session';
-import type { ProviderId } from '@/providers/providers';
 
 export interface AuthWidgetProps
     extends
@@ -81,7 +80,7 @@ export default createMultiViewWidget<AuthWidgetProps, PropsWithSession<AuthWidge
             allowQuickLogin &&
             !session.isAuthenticated &&
             session.lastLoginType &&
-            socialProviders?.includes(session.lastLoginType as ProviderId);
+            socialProviders?.includes(session.lastLoginType);
 
         return (
             initialScreen ??
@@ -122,6 +121,6 @@ export default createMultiViewWidget<AuthWidgetProps, PropsWithSession<AuthWidge
             socialProviders: config.socialProviders,
             ...options,
             session,
-        } as PropsWithSession<AuthWidgetProps>;
+        };
     },
 });

@@ -227,8 +227,8 @@ export const LoginView = ({
     allowAuthentMailPhone = true,
     allowTrustDevice,
     action,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: WithCaptchaProps<LoginViewProps>) => {
     const i18n = useI18n();
     const coreClient = useReachfive();

@@ -10,11 +10,13 @@ import { cn } from '@/lib/utils';
  * React 18 has no type for `inert` and forwards it only as a string; an empty string sets it.
  * React 19 makes it a boolean prop.
  */
-export const dimmedRowProps = (dimmed: boolean, className?: string): HTMLAttributes<HTMLElement> =>
-    ({
-        className: cn(className, dimmed && 'opacity-45') || undefined,
-        ...(dimmed ? { inert: '' } : {}),
-    }) as HTMLAttributes<HTMLElement>;
+export const dimmedRowProps = (
+    dimmed: boolean,
+    className?: string
+): HTMLAttributes<HTMLElement> => ({
+    className: cn(className, dimmed && 'opacity-45') || undefined,
+    ...(dimmed ? { inert: '' } : {}),
+});
 
 interface ListItemProps extends ComponentProps<typeof Item> {
     /** Public styling slot, set by the widget. */

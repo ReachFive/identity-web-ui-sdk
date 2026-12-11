@@ -82,8 +82,8 @@ export const PasswordlessView = ({
     showSocialLogins = false,
     socialProviders,
     phoneNumberOptions,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: WithCaptchaProps<PasswordlessViewProps>) => {
     const coreClient = useReachfive();
     const i18n = useI18n();

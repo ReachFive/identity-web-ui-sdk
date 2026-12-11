@@ -62,8 +62,8 @@ export const AccountRecoveryView = ({
     captcha,
     redirectUrl,
     returnToAfterAccountRecovery,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: WithCaptchaProps<AccountRecoveryViewProps>) => {
     const coreClient = useReachfive();
     const { goTo } = useRouting();

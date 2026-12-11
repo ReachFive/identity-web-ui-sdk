@@ -42,8 +42,8 @@ const MainView = ({
     captcha,
     redirectUrl,
     showLabels = false,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: WithCaptchaProps<MainViewProps>) => {
     const coreClient = useReachfive();
     const i18n = useI18n();

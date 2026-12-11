@@ -78,7 +78,7 @@ export const PasswordSignupForm = ({
     showLabels,
     signupFields = ['given_name', 'family_name', 'email', 'password', 'password_confirmation'],
     userAgreement,
-    onError = (() => {}) as OnError,
+    onError = () => {},
     onSuccess = (() => {}) satisfies OnSuccess,
 }: WithCaptchaProps<PasswordSignupFormProps>) => {
     const coreClient = useReachfive();

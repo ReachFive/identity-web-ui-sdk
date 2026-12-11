@@ -108,8 +108,8 @@ export const ForgotPasswordView = ({
     origin,
     redirectUrl,
     returnToAfterPasswordReset,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: WithCaptchaProps<ForgotPasswordViewProps>) => {
     const coreClient = useReachfive();
     const config = useConfig();
@@ -181,7 +181,7 @@ export const ForgotPasswordPhoneNumberView = ({
     captcha,
     redirectUrl,
     returnToAfterPasswordReset,
-    onError = (() => {}) as OnError,
+    onError = () => {},
 }: WithCaptchaProps<ForgotPasswordViewProps>) => {
     const coreClient = useReachfive();
     const { goTo } = useRouting();
@@ -255,8 +255,8 @@ export const ForgotPasswordCodeView = ({
     captcha,
     redirectUrl,
     returnToAfterPasswordReset,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: WithCaptchaProps<ForgotPasswordViewProps>) => {
     const coreClient = useReachfive();
     const i18n = useI18n();

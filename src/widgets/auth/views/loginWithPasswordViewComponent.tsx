@@ -56,8 +56,8 @@ export const LoginWithPasswordView = ({
     showRememberMe,
     allowTrustDevice,
     action,
-    onError = (() => {}) as OnError,
-    onSuccess = (() => {}) as OnSuccess,
+    onError = () => {},
+    onSuccess = () => {},
 }: WithCaptchaProps<LoginWithPasswordViewProps>) => {
     const i18n = useI18n();
     const coreClient = useReachfive();
